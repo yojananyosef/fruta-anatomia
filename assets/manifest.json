@@ -1,0 +1,1635 @@
+{
+  "version": 1,
+  "vistas": [
+    "planta",
+    "flor",
+    "fruto"
+  ],
+  "estaciones": [
+    {
+      "id": "invierno",
+      "nombre": "Invierno (reposo)"
+    },
+    {
+      "id": "floracion",
+      "nombre": "Floración"
+    },
+    {
+      "id": "verano",
+      "nombre": "Verano (fruta)"
+    },
+    {
+      "id": "otono",
+      "nombre": "Otoño"
+    }
+  ],
+  "especies": [
+    {
+      "slug": "duraznero",
+      "nombre": "Duraznero",
+      "cientifico": "Prunus persica",
+      "familia": "Rosáceas",
+      "grupo": "carozo",
+      "grupoGF": "Carozo",
+      "estaciones": [
+        "invierno",
+        "floracion",
+        "verano",
+        "otono"
+      ],
+      "vistas": {
+        "planta": [
+          "raices",
+          "tronco",
+          "injerto",
+          "ramas",
+          "chupones",
+          "brotes",
+          "yemas",
+          "hojas",
+          "flores",
+          "frutos"
+        ],
+        "flor": [
+          "pedicelo",
+          "receptaculo",
+          "sepalos",
+          "petalos",
+          "hipanto",
+          "nectario",
+          "filamentos",
+          "anteras",
+          "ovario",
+          "ovulos",
+          "estilo",
+          "estigma"
+        ],
+        "fruto": [
+          "exocarpo",
+          "mesocarpo",
+          "endocarpo",
+          "tegumento",
+          "embrion",
+          "pedunculo"
+        ]
+      },
+      "nombresVista": {
+        "planta": "Planta",
+        "flor": "Flor",
+        "fruto": "Fruto"
+      }
+    },
+    {
+      "slug": "nectarino",
+      "nombre": "Nectarino",
+      "cientifico": "Prunus persica var. nucipersica",
+      "familia": "Rosáceas",
+      "grupo": "carozo",
+      "grupoGF": "Carozo",
+      "estaciones": [
+        "invierno",
+        "floracion",
+        "verano",
+        "otono"
+      ],
+      "vistas": {
+        "planta": [
+          "raices",
+          "tronco",
+          "injerto",
+          "ramas",
+          "chupones",
+          "brotes",
+          "yemas",
+          "hojas",
+          "flores",
+          "frutos"
+        ],
+        "flor": [
+          "pedicelo",
+          "receptaculo",
+          "sepalos",
+          "petalos",
+          "hipanto",
+          "nectario",
+          "filamentos",
+          "anteras",
+          "ovario",
+          "ovulos",
+          "estilo",
+          "estigma"
+        ],
+        "fruto": [
+          "exocarpo",
+          "mesocarpo",
+          "endocarpo",
+          "tegumento",
+          "embrion",
+          "pedunculo"
+        ]
+      },
+      "nombresVista": {
+        "planta": "Planta",
+        "flor": "Flor",
+        "fruto": "Fruto"
+      }
+    },
+    {
+      "slug": "damasco",
+      "nombre": "Damasco",
+      "cientifico": "Prunus armeniaca",
+      "familia": "Rosáceas",
+      "grupo": "carozo",
+      "grupoGF": "Carozo",
+      "estaciones": [
+        "invierno",
+        "floracion",
+        "verano",
+        "otono"
+      ],
+      "vistas": {
+        "planta": [
+          "raices",
+          "tronco",
+          "injerto",
+          "ramas",
+          "chupones",
+          "dardos",
+          "brotes",
+          "yemas",
+          "hojas",
+          "flores",
+          "frutos"
+        ],
+        "flor": [
+          "pedicelo",
+          "receptaculo",
+          "sepalos",
+          "petalos",
+          "hipanto",
+          "nectario",
+          "filamentos",
+          "anteras",
+          "ovario",
+          "ovulos",
+          "estilo",
+          "estigma"
+        ],
+        "fruto": [
+          "exocarpo",
+          "mesocarpo",
+          "endocarpo",
+          "tegumento",
+          "embrion",
+          "pedunculo"
+        ]
+      },
+      "nombresVista": {
+        "planta": "Planta",
+        "flor": "Flor",
+        "fruto": "Fruto"
+      }
+    },
+    {
+      "slug": "ciruelo",
+      "nombre": "Ciruelo",
+      "cientifico": "Prunus domestica y P. salicina",
+      "familia": "Rosáceas",
+      "grupo": "carozo",
+      "grupoGF": "Carozo",
+      "estaciones": [
+        "invierno",
+        "floracion",
+        "verano",
+        "otono"
+      ],
+      "vistas": {
+        "planta": [
+          "raices",
+          "tronco",
+          "injerto",
+          "ramas",
+          "chupones",
+          "dardos",
+          "brotes",
+          "yemas",
+          "hojas",
+          "flores",
+          "frutos"
+        ],
+        "flor": [
+          "pedicelo",
+          "receptaculo",
+          "sepalos",
+          "petalos",
+          "hipanto",
+          "nectario",
+          "filamentos",
+          "anteras",
+          "ovario",
+          "ovulos",
+          "estilo",
+          "estigma"
+        ],
+        "fruto": [
+          "exocarpo",
+          "mesocarpo",
+          "endocarpo",
+          "tegumento",
+          "embrion",
+          "pedunculo"
+        ]
+      },
+      "nombresVista": {
+        "planta": "Planta",
+        "flor": "Flor",
+        "fruto": "Fruto"
+      }
+    },
+    {
+      "slug": "cerezo",
+      "nombre": "Cerezo",
+      "cientifico": "Prunus avium",
+      "familia": "Rosáceas",
+      "grupo": "carozo",
+      "grupoGF": "Carozo",
+      "estaciones": [
+        "invierno",
+        "floracion",
+        "verano",
+        "otono"
+      ],
+      "vistas": {
+        "planta": [
+          "raices",
+          "tronco",
+          "injerto",
+          "ramas",
+          "chupones",
+          "dardos",
+          "brotes",
+          "yemas",
+          "hojas",
+          "flores",
+          "frutos"
+        ],
+        "flor": [
+          "pedicelo",
+          "receptaculo",
+          "sepalos",
+          "petalos",
+          "hipanto",
+          "nectario",
+          "filamentos",
+          "anteras",
+          "ovario",
+          "ovulos",
+          "estilo",
+          "estigma"
+        ],
+        "fruto": [
+          "exocarpo",
+          "mesocarpo",
+          "endocarpo",
+          "tegumento",
+          "embrion",
+          "pedunculo"
+        ]
+      },
+      "nombresVista": {
+        "planta": "Planta",
+        "flor": "Flor",
+        "fruto": "Fruto"
+      }
+    },
+    {
+      "slug": "almendro",
+      "nombre": "Almendro",
+      "cientifico": "Prunus dulcis",
+      "familia": "Rosáceas",
+      "grupo": "nuez",
+      "grupoGF": "Fruto seco",
+      "estaciones": [
+        "invierno",
+        "floracion",
+        "verano",
+        "otono"
+      ],
+      "vistas": {
+        "planta": [
+          "raices",
+          "tronco",
+          "injerto",
+          "ramas",
+          "chupones",
+          "dardos",
+          "brotes",
+          "yemas",
+          "hojas",
+          "flores",
+          "frutos"
+        ],
+        "flor": [
+          "pedicelo",
+          "receptaculo",
+          "sepalos",
+          "petalos",
+          "hipanto",
+          "nectario",
+          "filamentos",
+          "anteras",
+          "ovario",
+          "ovulos",
+          "estilo",
+          "estigma"
+        ],
+        "fruto": [
+          "ruezno",
+          "cascara",
+          "tegumento",
+          "embrion",
+          "pedunculo"
+        ]
+      },
+      "nombresVista": {
+        "planta": "Planta",
+        "flor": "Flor",
+        "fruto": "Fruto"
+      }
+    },
+    {
+      "slug": "manzano",
+      "nombre": "Manzano",
+      "cientifico": "Malus domestica",
+      "familia": "Rosáceas",
+      "grupo": "pomacea",
+      "grupoGF": "Pomácea",
+      "estaciones": [
+        "invierno",
+        "floracion",
+        "verano",
+        "otono"
+      ],
+      "vistas": {
+        "planta": [
+          "raices",
+          "tronco",
+          "injerto",
+          "ramas",
+          "chupones",
+          "dardos",
+          "brotes",
+          "yemas",
+          "hojas",
+          "flores",
+          "frutos"
+        ],
+        "flor": [
+          "pedicelo",
+          "sepalos",
+          "petalos",
+          "hipanto",
+          "ovario",
+          "ovulos",
+          "nectario",
+          "filamentos",
+          "anteras",
+          "estilo",
+          "estigma"
+        ],
+        "fruto": [
+          "exocarpo",
+          "hipanto_fruto",
+          "haces",
+          "corazon",
+          "semilla",
+          "caliz",
+          "pedunculo"
+        ]
+      },
+      "nombresVista": {
+        "planta": "Planta",
+        "flor": "Flor",
+        "fruto": "Fruto"
+      }
+    },
+    {
+      "slug": "peral",
+      "nombre": "Peral",
+      "cientifico": "Pyrus communis",
+      "familia": "Rosáceas",
+      "grupo": "pomacea",
+      "grupoGF": "Pomácea",
+      "estaciones": [
+        "invierno",
+        "floracion",
+        "verano",
+        "otono"
+      ],
+      "vistas": {
+        "planta": [
+          "raices",
+          "tronco",
+          "injerto",
+          "ramas",
+          "chupones",
+          "dardos",
+          "brotes",
+          "yemas",
+          "hojas",
+          "flores",
+          "frutos"
+        ],
+        "flor": [
+          "pedicelo",
+          "sepalos",
+          "petalos",
+          "hipanto",
+          "ovario",
+          "ovulos",
+          "nectario",
+          "filamentos",
+          "anteras",
+          "estilo",
+          "estigma"
+        ],
+        "fruto": [
+          "exocarpo",
+          "hipanto_fruto",
+          "haces",
+          "corazon",
+          "semilla",
+          "caliz",
+          "pedunculo"
+        ]
+      },
+      "nombresVista": {
+        "planta": "Planta",
+        "flor": "Flor",
+        "fruto": "Fruto"
+      }
+    },
+    {
+      "slug": "membrillo",
+      "nombre": "Membrillo",
+      "cientifico": "Cydonia oblonga",
+      "familia": "Rosáceas",
+      "grupo": "pomacea",
+      "grupoGF": "Pomácea",
+      "estaciones": [
+        "invierno",
+        "floracion",
+        "verano",
+        "otono"
+      ],
+      "vistas": {
+        "planta": [
+          "raices",
+          "tronco",
+          "injerto",
+          "ramas",
+          "chupones",
+          "brotes",
+          "yemas",
+          "hojas",
+          "flores",
+          "frutos"
+        ],
+        "flor": [
+          "pedicelo",
+          "sepalos",
+          "petalos",
+          "hipanto",
+          "ovario",
+          "ovulos",
+          "nectario",
+          "filamentos",
+          "anteras",
+          "estilo",
+          "estigma"
+        ],
+        "fruto": [
+          "exocarpo",
+          "hipanto_fruto",
+          "haces",
+          "corazon",
+          "semilla",
+          "caliz",
+          "pedunculo"
+        ]
+      },
+      "nombresVista": {
+        "planta": "Planta",
+        "flor": "Flor",
+        "fruto": "Fruto"
+      }
+    },
+    {
+      "slug": "nispero-japones",
+      "nombre": "Níspero",
+      "cientifico": "Eriobotrya japonica",
+      "familia": "Rosáceas",
+      "grupo": "subtropical",
+      "grupoGF": "Pomácea",
+      "estaciones": [
+        "invierno",
+        "floracion",
+        "verano",
+        "otono"
+      ],
+      "vistas": {
+        "planta": [
+          "raices",
+          "tronco",
+          "injerto",
+          "ramas",
+          "brotes",
+          "yemas",
+          "hojas",
+          "flores",
+          "frutos"
+        ],
+        "flor": [
+          "pedicelo",
+          "sepalos",
+          "petalos",
+          "hipanto",
+          "ovario",
+          "ovulos",
+          "nectario",
+          "filamentos",
+          "anteras",
+          "estilo",
+          "estigma"
+        ],
+        "fruto": [
+          "exocarpo",
+          "hipanto_fruto",
+          "haces",
+          "corazon",
+          "semilla",
+          "caliz",
+          "pedunculo"
+        ]
+      },
+      "nombresVista": {
+        "planta": "Planta",
+        "flor": "Flor",
+        "fruto": "Fruto"
+      }
+    },
+    {
+      "slug": "limonero",
+      "nombre": "Limonero",
+      "cientifico": "Citrus × limon",
+      "familia": "Rutáceas",
+      "grupo": "citrico",
+      "grupoGF": "Cítrico",
+      "estaciones": [
+        "invierno",
+        "floracion",
+        "verano",
+        "otono"
+      ],
+      "vistas": {
+        "planta": [
+          "raices",
+          "tronco",
+          "injerto",
+          "ramas",
+          "brotes",
+          "yemas",
+          "hojas",
+          "flores",
+          "frutos"
+        ],
+        "flor": [
+          "pedicelo",
+          "receptaculo",
+          "sepalos",
+          "petalos",
+          "nectario",
+          "ovario",
+          "ovulos",
+          "filamentos",
+          "anteras",
+          "estilo",
+          "estigma"
+        ],
+        "fruto": [
+          "flavedo",
+          "albedo",
+          "gajos",
+          "vesiculas",
+          "columela",
+          "semilla"
+        ]
+      },
+      "nombresVista": {
+        "planta": "Planta",
+        "flor": "Flor",
+        "fruto": "Fruto"
+      }
+    },
+    {
+      "slug": "naranjo",
+      "nombre": "Naranjo",
+      "cientifico": "Citrus × sinensis",
+      "familia": "Rutáceas",
+      "grupo": "citrico",
+      "grupoGF": "Cítrico",
+      "estaciones": [
+        "invierno",
+        "floracion",
+        "verano",
+        "otono"
+      ],
+      "vistas": {
+        "planta": [
+          "raices",
+          "tronco",
+          "injerto",
+          "ramas",
+          "brotes",
+          "yemas",
+          "hojas",
+          "flores",
+          "frutos"
+        ],
+        "flor": [
+          "pedicelo",
+          "receptaculo",
+          "sepalos",
+          "petalos",
+          "nectario",
+          "ovario",
+          "ovulos",
+          "filamentos",
+          "anteras",
+          "estilo",
+          "estigma"
+        ],
+        "fruto": [
+          "flavedo",
+          "albedo",
+          "gajos",
+          "vesiculas",
+          "columela"
+        ]
+      },
+      "nombresVista": {
+        "planta": "Planta",
+        "flor": "Flor",
+        "fruto": "Fruto"
+      }
+    },
+    {
+      "slug": "mandarino",
+      "nombre": "Mandarino",
+      "cientifico": "Citrus reticulata",
+      "familia": "Rutáceas",
+      "grupo": "citrico",
+      "grupoGF": "Cítrico",
+      "estaciones": [
+        "invierno",
+        "floracion",
+        "verano",
+        "otono"
+      ],
+      "vistas": {
+        "planta": [
+          "raices",
+          "tronco",
+          "injerto",
+          "ramas",
+          "brotes",
+          "yemas",
+          "hojas",
+          "flores",
+          "frutos"
+        ],
+        "flor": [
+          "pedicelo",
+          "receptaculo",
+          "sepalos",
+          "petalos",
+          "nectario",
+          "ovario",
+          "ovulos",
+          "filamentos",
+          "anteras",
+          "estilo",
+          "estigma"
+        ],
+        "fruto": [
+          "flavedo",
+          "albedo",
+          "gajos",
+          "vesiculas",
+          "columela",
+          "semilla"
+        ]
+      },
+      "nombresVista": {
+        "planta": "Planta",
+        "flor": "Flor",
+        "fruto": "Fruto"
+      }
+    },
+    {
+      "slug": "pomelo",
+      "nombre": "Pomelo",
+      "cientifico": "Citrus × paradisi",
+      "familia": "Rutáceas",
+      "grupo": "citrico",
+      "grupoGF": "Cítrico",
+      "estaciones": [
+        "invierno",
+        "floracion",
+        "verano",
+        "otono"
+      ],
+      "vistas": {
+        "planta": [
+          "raices",
+          "tronco",
+          "injerto",
+          "ramas",
+          "brotes",
+          "yemas",
+          "hojas",
+          "flores",
+          "frutos"
+        ],
+        "flor": [
+          "pedicelo",
+          "receptaculo",
+          "sepalos",
+          "petalos",
+          "nectario",
+          "ovario",
+          "ovulos",
+          "filamentos",
+          "anteras",
+          "estilo",
+          "estigma"
+        ],
+        "fruto": [
+          "flavedo",
+          "albedo",
+          "gajos",
+          "vesiculas",
+          "columela",
+          "semilla"
+        ]
+      },
+      "nombresVista": {
+        "planta": "Planta",
+        "flor": "Flor",
+        "fruto": "Fruto"
+      }
+    },
+    {
+      "slug": "palto",
+      "nombre": "Palto",
+      "cientifico": "Persea americana",
+      "familia": "Lauráceas",
+      "grupo": "subtropical",
+      "grupoGF": "Subtropical",
+      "estaciones": [
+        "invierno",
+        "floracion",
+        "verano",
+        "otono"
+      ],
+      "vistas": {
+        "planta": [
+          "raices",
+          "tronco",
+          "injerto",
+          "ramas",
+          "brotes",
+          "yemas",
+          "hojas",
+          "flores",
+          "frutos"
+        ],
+        "flor": [
+          "pedicelo",
+          "receptaculo",
+          "sepalos",
+          "petalos",
+          "nectario",
+          "ovario",
+          "ovulos",
+          "filamentos",
+          "anteras",
+          "estilo",
+          "estigma"
+        ],
+        "fruto": [
+          "exocarpo",
+          "mesocarpo",
+          "endocarpo",
+          "tegumento",
+          "embrion",
+          "pedunculo"
+        ]
+      },
+      "nombresVista": {
+        "planta": "Planta",
+        "flor": "Flor",
+        "fruto": "Fruto"
+      }
+    },
+    {
+      "slug": "olivo",
+      "nombre": "Olivo",
+      "cientifico": "Olea europaea",
+      "familia": "Oleáceas",
+      "grupo": "subtropical",
+      "grupoGF": "Otros",
+      "estaciones": [
+        "invierno",
+        "floracion",
+        "verano",
+        "otono"
+      ],
+      "vistas": {
+        "planta": [
+          "raices",
+          "tronco",
+          "ramas",
+          "chupones",
+          "brotes",
+          "yemas",
+          "hojas",
+          "flores",
+          "frutos"
+        ],
+        "flor": [
+          "pedicelo",
+          "receptaculo",
+          "sepalos",
+          "petalos",
+          "nectario",
+          "ovario",
+          "ovulos",
+          "filamentos",
+          "anteras",
+          "estilo",
+          "estigma"
+        ],
+        "fruto": [
+          "exocarpo",
+          "mesocarpo",
+          "endocarpo",
+          "tegumento",
+          "embrion",
+          "pedunculo"
+        ]
+      },
+      "nombresVista": {
+        "planta": "Planta",
+        "flor": "Flor",
+        "fruto": "Fruto"
+      }
+    },
+    {
+      "slug": "nogal",
+      "nombre": "Nogal",
+      "cientifico": "Juglans regia",
+      "familia": "Juglandáceas",
+      "grupo": "nuez",
+      "grupoGF": "Fruto seco",
+      "estaciones": [
+        "invierno",
+        "floracion",
+        "verano",
+        "otono"
+      ],
+      "vistas": {
+        "planta": [
+          "raices",
+          "tronco",
+          "injerto",
+          "ramas",
+          "chupones",
+          "brotes",
+          "yemas",
+          "hojas",
+          "amentos",
+          "flores",
+          "frutos"
+        ],
+        "flor": [
+          "amentos",
+          "anteras",
+          "ovario",
+          "ovulos",
+          "estigma"
+        ],
+        "fruto": [
+          "ruezno",
+          "cascara",
+          "tegumento",
+          "embrion",
+          "pedunculo"
+        ]
+      },
+      "nombresVista": {
+        "planta": "Planta",
+        "flor": "Flor",
+        "fruto": "Fruto"
+      }
+    },
+    {
+      "slug": "avellano-europeo",
+      "nombre": "Avellano europeo",
+      "cientifico": "Corylus avellana",
+      "familia": "Betuláceas",
+      "grupo": "nuez",
+      "grupoGF": "Fruto seco",
+      "estaciones": [
+        "invierno",
+        "floracion",
+        "verano",
+        "otono"
+      ],
+      "vistas": {
+        "planta": [
+          "raices",
+          "ramas",
+          "brotes",
+          "yemas",
+          "hojas",
+          "amentos",
+          "flores",
+          "frutos"
+        ],
+        "flor": [
+          "amentos",
+          "anteras",
+          "yemas",
+          "ovario",
+          "estigma"
+        ],
+        "fruto": [
+          "involucro",
+          "cascara",
+          "tegumento",
+          "embrion",
+          "pedunculo"
+        ]
+      },
+      "nombresVista": {
+        "planta": "Planta",
+        "flor": "Flor",
+        "fruto": "Fruto"
+      }
+    },
+    {
+      "slug": "higuera",
+      "nombre": "Higuera",
+      "cientifico": "Ficus carica",
+      "familia": "Moráceas",
+      "grupo": "subtropical",
+      "grupoGF": "Otros",
+      "estaciones": [
+        "invierno",
+        "floracion",
+        "verano",
+        "otono"
+      ],
+      "vistas": {
+        "planta": [
+          "raices",
+          "tronco",
+          "ramas",
+          "chupones",
+          "brotes",
+          "yemas",
+          "hojas",
+          "flores",
+          "frutos"
+        ],
+        "flor": [
+          "pared_sicono",
+          "flores_internas",
+          "ostiolo",
+          "pedunculo"
+        ],
+        "fruto": [
+          "pared_sicono",
+          "flores_internas",
+          "semilla",
+          "ostiolo",
+          "pedunculo"
+        ]
+      },
+      "nombresVista": {
+        "planta": "Planta",
+        "flor": "Flor",
+        "fruto": "Fruto"
+      }
+    },
+    {
+      "slug": "granado",
+      "nombre": "Granado",
+      "cientifico": "Punica granatum",
+      "familia": "Litráceas",
+      "grupo": "subtropical",
+      "grupoGF": "Otros",
+      "estaciones": [
+        "invierno",
+        "floracion",
+        "verano",
+        "otono"
+      ],
+      "vistas": {
+        "planta": [
+          "raices",
+          "ramas",
+          "brotes",
+          "yemas",
+          "hojas",
+          "flores",
+          "frutos"
+        ],
+        "flor": [
+          "pedicelo",
+          "sepalos",
+          "petalos",
+          "hipanto",
+          "ovario",
+          "ovulos",
+          "nectario",
+          "filamentos",
+          "anteras",
+          "estilo",
+          "estigma"
+        ],
+        "fruto": [
+          "corteza_fruto",
+          "membranas",
+          "arilos",
+          "semilla",
+          "caliz"
+        ]
+      },
+      "nombresVista": {
+        "planta": "Planta",
+        "flor": "Flor",
+        "fruto": "Fruto"
+      }
+    },
+    {
+      "slug": "caqui",
+      "nombre": "Caqui",
+      "cientifico": "Diospyros kaki",
+      "familia": "Ebenáceas",
+      "grupo": "subtropical",
+      "grupoGF": "Otros",
+      "estaciones": [
+        "invierno",
+        "floracion",
+        "verano",
+        "otono"
+      ],
+      "vistas": {
+        "planta": [
+          "raices",
+          "tronco",
+          "injerto",
+          "ramas",
+          "chupones",
+          "brotes",
+          "yemas",
+          "hojas",
+          "flores",
+          "frutos"
+        ],
+        "flor": [
+          "pedicelo",
+          "receptaculo",
+          "sepalos",
+          "petalos",
+          "nectario",
+          "ovario",
+          "ovulos",
+          "filamentos",
+          "anteras",
+          "estilo",
+          "estigma"
+        ],
+        "fruto": [
+          "exocarpo",
+          "pulpa",
+          "haces",
+          "semilla",
+          "caliz",
+          "pedunculo"
+        ]
+      },
+      "nombresVista": {
+        "planta": "Planta",
+        "flor": "Flor",
+        "fruto": "Fruto"
+      }
+    },
+    {
+      "slug": "chirimoya",
+      "nombre": "Chirimoyo",
+      "cientifico": "Annona cherimola",
+      "familia": "Anonáceas",
+      "grupo": "subtropical",
+      "grupoGF": "Subtropical",
+      "estaciones": [
+        "invierno",
+        "floracion",
+        "verano",
+        "otono"
+      ],
+      "vistas": {
+        "planta": [
+          "raices",
+          "tronco",
+          "injerto",
+          "ramas",
+          "brotes",
+          "yemas",
+          "hojas",
+          "flores",
+          "frutos"
+        ],
+        "flor": [
+          "pedicelo",
+          "sepalos",
+          "petalos",
+          "receptaculo",
+          "filamentos",
+          "anteras",
+          "ovario",
+          "ovulos",
+          "estilo",
+          "estigma"
+        ],
+        "fruto": [
+          "exocarpo",
+          "pulpa",
+          "columela",
+          "semilla",
+          "pedunculo"
+        ]
+      },
+      "nombresVista": {
+        "planta": "Planta",
+        "flor": "Flor",
+        "fruto": "Fruto"
+      }
+    },
+    {
+      "slug": "lucuma",
+      "nombre": "Lúcumo",
+      "cientifico": "Pouteria lucuma",
+      "familia": "Sapotáceas",
+      "grupo": "subtropical",
+      "grupoGF": "Subtropical",
+      "estaciones": [
+        "invierno",
+        "floracion",
+        "verano",
+        "otono"
+      ],
+      "vistas": {
+        "planta": [
+          "raices",
+          "tronco",
+          "injerto",
+          "ramas",
+          "brotes",
+          "yemas",
+          "hojas",
+          "flores",
+          "frutos"
+        ],
+        "flor": [
+          "pedicelo",
+          "receptaculo",
+          "sepalos",
+          "petalos",
+          "nectario",
+          "ovario",
+          "ovulos",
+          "filamentos",
+          "anteras",
+          "estilo",
+          "estigma"
+        ],
+        "fruto": [
+          "exocarpo",
+          "pulpa",
+          "semilla",
+          "pedunculo"
+        ]
+      },
+      "nombresVista": {
+        "planta": "Planta",
+        "flor": "Flor",
+        "fruto": "Fruto"
+      }
+    },
+    {
+      "slug": "papayo-chileno",
+      "nombre": "Papayo chileno",
+      "cientifico": "Vasconcellea pubescens",
+      "familia": "Caricáceas",
+      "grupo": "subtropical",
+      "grupoGF": "Subtropical",
+      "estaciones": [
+        "invierno",
+        "floracion",
+        "verano",
+        "otono"
+      ],
+      "vistas": {
+        "planta": [
+          "raices",
+          "tronco",
+          "frutos",
+          "hojas",
+          "flores"
+        ],
+        "flor": [
+          "pedicelo",
+          "receptaculo",
+          "sepalos",
+          "petalos",
+          "nectario",
+          "ovario",
+          "ovulos",
+          "filamentos",
+          "anteras",
+          "estilo",
+          "estigma"
+        ],
+        "fruto": [
+          "exocarpo",
+          "mesocarpo",
+          "pulpa",
+          "semilla"
+        ]
+      },
+      "nombresVista": {
+        "planta": "Planta",
+        "flor": "Flor",
+        "fruto": "Fruto"
+      }
+    },
+    {
+      "slug": "vid",
+      "nombre": "Vid",
+      "cientifico": "Vitis vinifera",
+      "familia": "Vitáceas",
+      "grupo": "parra",
+      "grupoGF": "Enredaderas",
+      "estaciones": [
+        "invierno",
+        "floracion",
+        "verano",
+        "otono"
+      ],
+      "vistas": {
+        "planta": [
+          "raices",
+          "tronco",
+          "ramas",
+          "dardos",
+          "brotes",
+          "yemas",
+          "hojas",
+          "zarcillos",
+          "flores",
+          "racimos"
+        ],
+        "flor": [
+          "pedicelo",
+          "receptaculo",
+          "sepalos",
+          "petalos",
+          "nectario",
+          "ovario",
+          "ovulos",
+          "filamentos",
+          "anteras",
+          "estilo",
+          "estigma"
+        ],
+        "fruto": [
+          "exocarpo",
+          "pulpa",
+          "semilla",
+          "haces",
+          "pedunculo"
+        ]
+      },
+      "nombresVista": {
+        "planta": "Planta",
+        "flor": "Flor",
+        "fruto": "Fruto"
+      }
+    },
+    {
+      "slug": "kiwi",
+      "nombre": "Kiwi",
+      "cientifico": "Actinidia chinensis var. deliciosa",
+      "familia": "Actinidiáceas",
+      "grupo": "parra",
+      "grupoGF": "Enredaderas",
+      "estaciones": [
+        "invierno",
+        "floracion",
+        "verano",
+        "otono"
+      ],
+      "vistas": {
+        "planta": [
+          "raices",
+          "tronco",
+          "ramas",
+          "dardos",
+          "brotes",
+          "yemas",
+          "hojas",
+          "flores",
+          "frutos"
+        ],
+        "flor": [
+          "pedicelo",
+          "receptaculo",
+          "sepalos",
+          "petalos",
+          "nectario",
+          "ovario",
+          "ovulos",
+          "filamentos",
+          "anteras",
+          "estilo",
+          "estigma"
+        ],
+        "fruto": [
+          "exocarpo",
+          "pulpa",
+          "semilla",
+          "columela"
+        ]
+      },
+      "nombresVista": {
+        "planta": "Planta",
+        "flor": "Flor",
+        "fruto": "Fruto"
+      }
+    },
+    {
+      "slug": "arandano",
+      "nombre": "Arándano",
+      "cientifico": "Vaccinium corymbosum",
+      "familia": "Ericáceas",
+      "grupo": "berrie",
+      "grupoGF": "Berries",
+      "estaciones": [
+        "invierno",
+        "floracion",
+        "verano",
+        "otono"
+      ],
+      "vistas": {
+        "planta": [
+          "raices",
+          "ramas",
+          "brotes",
+          "yemas",
+          "hojas",
+          "flores",
+          "frutos"
+        ],
+        "flor": [
+          "pedicelo",
+          "ovario",
+          "ovulos",
+          "sepalos",
+          "nectario",
+          "petalos",
+          "filamentos",
+          "anteras",
+          "estilo",
+          "estigma"
+        ],
+        "fruto": [
+          "exocarpo",
+          "pulpa",
+          "semilla",
+          "caliz",
+          "pedunculo"
+        ]
+      },
+      "nombresVista": {
+        "planta": "Planta",
+        "flor": "Flor",
+        "fruto": "Fruto"
+      }
+    },
+    {
+      "slug": "frambuesa",
+      "nombre": "Frambueso",
+      "cientifico": "Rubus idaeus",
+      "familia": "Rosáceas",
+      "grupo": "berrie",
+      "grupoGF": "Berries",
+      "estaciones": [
+        "invierno",
+        "floracion",
+        "verano",
+        "otono"
+      ],
+      "vistas": {
+        "planta": [
+          "raices",
+          "canas",
+          "brotes",
+          "hojas",
+          "flores",
+          "frutos"
+        ],
+        "flor": [
+          "pedicelo",
+          "sepalos",
+          "petalos",
+          "receptaculo",
+          "filamentos",
+          "anteras",
+          "ovario",
+          "ovulos",
+          "estilo",
+          "estigma"
+        ],
+        "fruto": [
+          "drupeolas",
+          "semilla",
+          "receptaculo_fruto",
+          "caliz",
+          "pedunculo"
+        ]
+      },
+      "nombresVista": {
+        "planta": "Planta",
+        "flor": "Flor",
+        "fruto": "Fruto"
+      }
+    },
+    {
+      "slug": "mora",
+      "nombre": "Mora",
+      "cientifico": "Rubus spp. (zarzamora cultivada)",
+      "familia": "Rosáceas",
+      "grupo": "berrie",
+      "grupoGF": "Berries",
+      "estaciones": [
+        "invierno",
+        "floracion",
+        "verano",
+        "otono"
+      ],
+      "vistas": {
+        "planta": [
+          "raices",
+          "canas",
+          "brotes",
+          "hojas",
+          "flores",
+          "frutos"
+        ],
+        "flor": [
+          "pedicelo",
+          "sepalos",
+          "petalos",
+          "receptaculo",
+          "filamentos",
+          "anteras",
+          "ovario",
+          "ovulos",
+          "estilo",
+          "estigma"
+        ],
+        "fruto": [
+          "drupeolas",
+          "semilla",
+          "receptaculo_fruto",
+          "caliz",
+          "pedunculo"
+        ]
+      },
+      "nombresVista": {
+        "planta": "Planta",
+        "flor": "Flor",
+        "fruto": "Fruto"
+      }
+    },
+    {
+      "slug": "frutilla",
+      "nombre": "Frutilla",
+      "cientifico": "Fragaria × ananassa",
+      "familia": "Rosáceas",
+      "grupo": "berrie",
+      "grupoGF": "Berries",
+      "estaciones": [
+        "invierno",
+        "floracion",
+        "verano",
+        "otono"
+      ],
+      "vistas": {
+        "planta": [
+          "raices",
+          "estolones",
+          "corona",
+          "hojas",
+          "flores",
+          "frutos"
+        ],
+        "flor": [
+          "pedicelo",
+          "sepalos",
+          "petalos",
+          "receptaculo",
+          "filamentos",
+          "anteras",
+          "ovario",
+          "ovulos",
+          "estilo",
+          "estigma"
+        ],
+        "fruto": [
+          "receptaculo_fruto",
+          "haces",
+          "aquenios",
+          "caliz",
+          "pedunculo"
+        ]
+      },
+      "nombresVista": {
+        "planta": "Planta",
+        "flor": "Flor",
+        "fruto": "Fruto"
+      }
+    },
+    {
+      "slug": "papa",
+      "nombre": "Papa",
+      "cientifico": "Solanum tuberosum",
+      "familia": "Solanáceas",
+      "grupo": "hortaliza",
+      "grupoGF": "Hortaliza",
+      "estaciones": [
+        "verano"
+      ],
+      "vistas": {
+        "planta": [
+          "raices",
+          "estolones",
+          "tuberculos",
+          "tallos",
+          "hojas",
+          "flores",
+          "frutos"
+        ],
+        "flor": [
+          "pedicelo",
+          "receptaculo",
+          "sepalos",
+          "petalos",
+          "nectario",
+          "ovario",
+          "ovulos",
+          "filamentos",
+          "anteras",
+          "estilo",
+          "estigma"
+        ],
+        "fruto": [
+          "peridermis",
+          "ojos",
+          "corteza_tuberculo",
+          "anillo_vascular",
+          "medula",
+          "estolones"
+        ]
+      },
+      "nombresVista": {
+        "planta": "Planta",
+        "flor": "Flor",
+        "fruto": "Tubérculo"
+      }
+    }
+  ]
+}

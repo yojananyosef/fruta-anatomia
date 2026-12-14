@@ -1,0 +1,39 @@
+{
+  "name": "fruta-anatomia",
+  "version": "0.1.0",
+  "description": "Ilustraciones anatómicas interactivas de frutales y un componente web sin dependencias para explorarlas.",
+  "type": "module",
+  "license": "Apache-2.0",
+  "main": "src/anatomia-planta.js",
+  "exports": {
+    ".": "./src/anatomia-planta.js",
+    "./core": "./src/core.js",
+    "./assets/*": "./assets/*"
+  },
+  "files": [
+    "src",
+    "assets"
+  ],
+  "scripts": {
+    "build": "node generador/build.js",
+    "check": "node generador/build.js --check",
+    "test": "node --test",
+    "start": "node scripts/serve.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/yojananyosef/fruta-anatomia.git"
+  },
+  "homepage": "https://yojananyosef.github.io/fruta-anatomia/",
+  "keywords": [
+    "web-component",
+    "botanica",
+    "frutales",
+    "anatomia",
+    "svg",
+    "plant-ontology"
+  ]
+}

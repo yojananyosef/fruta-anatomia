@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anatomía de frutales</title>
+<meta name="claude:search" content="Explorador interactivo de la anatomía de 30 frutales y la papa: la planta completa por temporada, la flor en corte y el fruto en corte. Pasas el cursor o tocas cada parte para ver qué es, para qué sirve y cómo cuidarla en tu huerto. Ilustraciones botánicas de colores planos sobre un escenario gris claro, con fichas por pestañas y sonidos suaves. Atlas botánico, lámina de botánica interactiva.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Geist+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="demo/explorador.css">
+<link rel="modulepreload" href="src/anatomia-planta.js">
+</head>
+<body>
+<header class="band cabecera">
+  <div class="marca">
+    <h1>Anatomía de frutales</h1>
+    <p class="bajada">Recorre la planta, la flor y el fruto. Toca una parte para saber qué es y qué hacer con ella en tu huerto.</p>
+  </div>
+  <div class="eleccion">
+    <label for="especie">Especie</label>
+    <div class="selector">
+      <button type="button" class="pill icono" id="anterior" aria-label="Especie anterior">‹</button>
+      <select id="especie"></select>
+      <button type="button" class="pill icono" id="siguiente" aria-label="Especie siguiente">›</button>
+    </div>
+  </div>
+</header>
+
+<main class="band principal">
+  <section class="escenario" aria-label="Ilustración">
+    <div class="barra">
+      <div class="segmentos" role="tablist" aria-label="Vista" id="vistas">
+        <button type="button" role="tab" class="pill" data-vista="planta" id="tab-planta">Planta</button>
+        <button type="button" role="tab" class="pill" data-vista="flor" id="tab-flor">Flor</button>
+        <button type="button" role="tab" class="pill" data-vista="fruto" id="tab-fruto">Fruto</button>
+      </div>
+      <button type="button" class="pill sonido" id="sonido" aria-pressed="true">Sonido</button>
+    </div>
+    <div class="lamina">
+      <anatomia-planta id="lamina" vista="planta" temporada="verano"></anatomia-planta>
+      <p class="pie" id="pie"></p>
+    </div>
+    <div class="temporadas" id="bloque-temporada">
+      <span class="rotulo" id="rotulo-temporada">Temporada</span>
+      <div class="segmentos" role="radiogroup" aria-labelledby="rotulo-temporada" id="temporadas"></div>
+    </div>
+    <div class="partes">
+      <h2 class="rotulo" id="rotulo-partes">Partes visibles</h2>
+      <ul id="partes" aria-labelledby="rotulo-partes"></ul>
+    </div>
+  </section>
+
+  <aside class="ficha" aria-live="polite">
+    <p class="ruta" id="ruta"></p>
+    <h2 id="titulo">Elige una parte</h2>
+    <p class="po" id="po"></p>
+    <div class="pestanas" role="tablist" aria-label="Información" id="pestanas">
+      <button type="button" role="tab" class="pestana" id="p-que" data-p="que" aria-controls="panel">Qué es</button>
+      <button type="button" role="tab" class="pestana" id="p-funcion" data-p="funcion" aria-controls="panel">Función</button>
+      <button type="button" role="tab" class="pestana" id="p-huerto" data-p="huerto" aria-controls="panel">En tu huerto</button>
+      <button type="button" role="tab" class="pestana" id="p-especie" data-p="especie" aria-controls="panel">La especie</button>
+    </div>
+    <div class="panel" id="panel" role="tabpanel"></div>
+    <p class="dato" id="dato" hidden></p>
+  </aside>
+</main>
+
+<footer class="band pie-pagina">
+  <p>Ilustraciones generadas para este proyecto, no a escala: cada órgano llena su lámina. Los identificadores PO son de la Plant Ontology, para cruzar estas partes con datos de investigación.</p>
+  <p class="teclas">Teclado: Tab para entrar a la lámina, flechas para recorrer las partes, Enter para elegir, Esc para soltar.</p>
+</footer>
+
+<script type="module" src="demo/explorador.js"></script>
+</body>
+</html>

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Galería de ilustraciones</title>
+<style>
+  body { font: 14px/1.4 system-ui, sans-serif; margin: 24px; background: #f5f5f5; color: #111; }
+  .row { display: grid; grid-template-columns: 140px repeat(var(--c, 3), 1fr); gap: 12px; align-items: center; margin-bottom: 12px; }
+  h2 { font-size: 15px; margin: 0; } small { color: #666; font-style: italic; }
+  nav { margin-bottom: 16px; display: flex; gap: 8px; flex-wrap: wrap; }
+  nav a { color: #0a7d3e; }
+</style>
+</head>
+<body>
+<nav>Temporada: <a href="?t=invierno">invierno</a><a href="?t=floracion">floración</a><a href="?t=verano">verano</a><a href="?t=otono">otoño</a> · Uso: ?s=slug,slug&amp;v=planta&amp;t=verano</nav>
+<div id="g"></div>
+<script type="module">
+  const q = new URLSearchParams(location.search)
+  const only = q.get('s')
+  const t = q.get('t') ?? 'verano'
+  const v = q.get('v')
+  const m = await (await fetch('../assets/manifest.json')).json()
+  const css = `svg{width:100%;height:auto;display:block;background:#fff;border:1px solid #ddd;border-radius:8px}[data-temporada]:not([data-temporada~="${t}"]){display:none}`
+  const root = document.getElementById('g')
+  if (v) root.style.setProperty('--c', 1)
+  for (const e of m.especies.filter((e) => !only || only.split(',').includes(e.slug))) {
+    const row = document.createElement('div')
+    row.className = 'row'
+    row.innerHTML = `<div><h2>${e.nombre}</h2><small>${e.cientifico}</small></div>`
+    root.append(row)
+    for (const vista of v ? [v] : m.vistas) {
+      const host = document.createElement('div')
+      row.append(host)
+      host.attachShadow({ mode: 'open' }).innerHTML = `<style>${css}</style>` + await (await fetch(`../assets/svg/${e.slug}.${vista}.svg`)).text()
+    }
+  }
+  document.body.dataset.listo = '1'
+</script>
+</body>
+</html>
