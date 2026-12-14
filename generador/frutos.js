@@ -239,8 +239,96 @@ function hesperidio(sp, F, rand) {
 
 // --- Berries ----------------------------------------------------------------------------------
 
+// --- Blueberry --------------------------------------------------------------------------------
+
+/** Blueberry cut lengthwise: flattened berry with a calyx crown sunk in the blossom end,
+ *  pale flesh under a thin purple layer, a central column and tiny seeds on the placentas. */
+function arandano(sp, F, rand) {
+  const rx = 212
+  const ry = 176
+  const cy = CY + 14
+  // Round outline with a cup at the blossom end (top) and a small scar at the stalk end (bottom)
+  const dent = (a, at, depth, width) => {
+    let d = Math.abs(a - at) % (Math.PI * 2)
+    if (d > Math.PI) d = Math.PI * 2 - d
+    return depth * Math.exp(-((d / width) ** 2))
+  }
+  const shape = (a) => 1 - 0.035 * Math.sin(a) ** 2 - dent(a, Math.PI * 1.5, 0.14, 0.3) - dent(a, Math.PI * 0.5, 0.035, 0.16)
+  const fruit = (k, cx = CX, y = cy, seed = 'out', noise = 0.006) =>
+    organic(cx, y, rx * k, ry * k, { points: 72, noise, shape, rand: rng(`${sp.slug}:${seed}`) })
+  const top = cy - ry * shape(Math.PI * 1.5)
+  const bot = cy + ry * shape(Math.PI * 0.5)
+  const [skin, skinDark] = F.piel
+  const defs = [
+    radial('piel', [[0, lighten(skin, 0.3)], [0.6, skin], [1, skinDark]], { cx: 0.32, cy: 0.28, r: 0.9 }),
+    radial('pulpa', [[0, '#eef0cf'], [0.7, '#d8dfa6'], [1, '#bfc98a']], { cx: 0.5, cy: 0.55, r: 0.55 }),
+    radial('lucillo', [[0, '#ffffff'], [1, '#ffffff', 0]], { cx: 0.5, cy: 0.5, r: 0.5 }),
+    linear('bloom', [[0, '#e4ecf8'], [1, '#9aa8cc']], { x2: 1, y2: 1 }),
+  ].join('')
+  const body = []
+
+  // Skin: the uncut half behind, dusted with wax bloom, then the cut rim
+  body.push(P('exocarpo', sp,
+    path(fruit(1, CX + 26, cy + 16, 'back'), { fill: 'url(#piel)', stroke: darken(skinDark, 0.3), 'stroke-width': 1 }),
+    path(fruit(1, CX + 26, cy + 16, 'back'), { fill: 'url(#bloom)', 'fill-opacity': 0.38 }),
+    g({ fill: '#e8eef8', 'fill-opacity': 0.25 }, ...scatterEllipse(CX + 120, cy + 40, 90, 120, 70, rand, 0.3).map(([x, y]) => circle(x, y, rand.range(1.5, 4)))),
+    path(fruit(1), { fill: darken(skinDark, 0.15) }),
+    // The purple layer just under the skin: where blueberries keep their pigment
+    path(fruit(0.975, CX, cy, 'p1', 0.004), { fill: '#5a3a6e' }),
+  ))
+  body.push(P('pulpa', sp,
+    path(fruit(0.945, CX, cy, 'p2', 0.004), { fill: '#8a6a8e', 'fill-opacity': 0.55 }),
+    path(fruit(0.92, CX, cy, 'p3', 0.004), { fill: 'url(#pulpa)' }),
+    specks(rand, CX, cy, rx * 0.8, ry * 0.75, 140, '#9aa860', 0.35, 1.6),
+    ellipse(CX - 70, cy - 50, 70, 40, { fill: 'url(#lucillo)', 'fill-opacity': 0.35 }),
+  ))
+
+  // Vascular strands: from the stalk, around the locules, up to the calyx
+  const strands = []
+  for (const k of [-1, 1]) for (const s of [0.42, 0.72, 0.9]) {
+    strands.push(`M${CX + k * 6} ${n(bot - 12)}C${n(CX + k * rx * s * 0.9)} ${n(cy + ry * 0.55)} ${n(CX + k * rx * s * 1.05)} ${n(cy - ry * 0.45)} ${n(CX + k * 22)} ${n(top + 18)}`)
+  }
+  body.push(P('haces', sp, path(strands.join(''), { fill: 'none', stroke: '#f6f4dc', 'stroke-width': 2, 'stroke-opacity': 0.85 })))
+
+  // Locules: two each side of the column in a cut through the middle, seeds along the axis
+  const locules = []
+  const seeds = []
+  for (const k of [-1, 1]) for (const [yc, h] of [[cy - 44, 62], [cy + 46, 60]]) {
+    const x0 = CX + k * 20
+    const x1 = CX + k * 118
+    locules.push(`M${x0} ${n(yc - h * 0.7)}C${n(x0 + k * 70)} ${n(yc - h * 1.05)} ${n(x1)} ${n(yc - h * 0.3)} ${n(x1)} ${n(yc)}C${n(x1)} ${n(yc + h * 0.3)} ${n(x0 + k * 70)} ${n(yc + h * 1.05)} ${x0} ${n(yc + h * 0.7)}Z`)
+    for (let i = 0; i < 11; i++) {
+      const t = (i + 0.5) / 11
+      const sy = yc + (t - 0.5) * h * 1.15
+      const reach = Math.sin(t * Math.PI)
+      const sx = x0 + k * (10 + reach * rand.range(14, 62))
+      seeds.push(ellipse(sx, sy, 4.2, 2.6, { transform: `rotate(${n(k * rand.range(-25, 25))} ${n(sx)} ${n(sy)})` }))
+    }
+  }
+  body.push(g({ 'pointer-events': 'none' }, path(locules.join(''), { fill: '#c9d39a', stroke: '#e9edc8', 'stroke-width': 1.5 })))
+  body.push(P('semilla', sp, g({ fill: '#9a6a32', stroke: '#6a4418', 'stroke-width': 0.6 }, seeds.join(''))))
+  body.push(P('columela', sp, path(limb([CX, bot - 14], [CX, cy], [CX, top + 16], 22, 12), { fill: '#f0f0d4', stroke: '#dcdfae', 'stroke-width': 1 })))
+
+  // Calyx: five lobes standing in the cup at the blossom end, the dry style in the middle
+  const cup = top + 2
+  const lobe = (x, lean, h, w, colour) => path(`M${n(x - w)} ${n(cup + 6)}Q${n(x - w * 0.4 + lean * 0.3)} ${n(cup - h * 0.5)} ${n(x + lean)} ${n(cup - h)}Q${n(x + w * 0.4 + lean * 0.3)} ${n(cup - h * 0.5)} ${n(x + w)} ${n(cup + 6)}Z`, { fill: colour, stroke: darken(skinDark, 0.4), 'stroke-width': 1 })
+  body.push(P('caliz', sp,
+    path(`M${CX - 52} ${n(cup + 8)}Q${CX} ${n(cup + 30)} ${CX + 52} ${n(cup + 8)}Q${CX} ${n(cup - 4)} ${CX - 52} ${n(cup + 8)}Z`, { fill: '#3a2a4e' }),
+    lobe(CX - 18, -6, 30, 14, darken(skin, 0.35)),
+    lobe(CX + 20, 8, 28, 14, darken(skin, 0.35)),
+    lobe(CX - 46, -22, 36, 15, darken(skin, 0.1)),
+    lobe(CX + 46, 22, 36, 15, darken(skin, 0.1)),
+    lobe(CX + 2, 2, 40, 15, skin),
+    path(`M${CX - 50} ${n(cup - 4)}l-6 -20M${CX + 50} ${n(cup - 4)}l7 -20`, { stroke: '#c8d0e8', 'stroke-width': 2, 'stroke-opacity': 0.5, 'stroke-linecap': 'round' }),
+    path(`M${CX} ${n(cup + 12)}L${CX + 1} ${n(cup - 16)}`, { stroke: '#6a4a3a', 'stroke-width': 3, 'stroke-linecap': 'round' }),
+  ))
+  body.push(stalk(sp, CX - 4, bot - 6, F.pedunculo ?? 46, F.colorPedunculo ?? '#6a7a3a', 9, true))
+  return { defs, body: body.join('') }
+}
+
 function baya(sp, F, rand) {
   const modo = F.modo
+  if (modo === 'arandano') return arandano(sp, F, rand)
   const defs = [skinDefs(F), fleshDefs(F)].join('')
   const body = []
   if (modo === 'kiwi') {
@@ -295,11 +383,7 @@ function baya(sp, F, rand) {
   body.push(P('pulpa', sp, path(outline(rng(`${sp.slug}:in`), rx - (F.grosorPiel ?? 6), ry - (F.grosorPiel ?? 6), forma, { noise: 0.01 }), { fill: 'url(#pulpa)' }),
     specks(rand, CX, CY, rx * 0.7, ry * 0.7, 60, darken(F.pulpa[0], 0.15), 0.2)))
   const seeds = []
-  if (modo === 'arandano') {
-    for (const [x, y] of scatterEllipse(CX, CY + 10, rx * 0.4, ry * 0.45, 26, rand, 0.06)) seeds.push(ellipse(x, y, 4, 2.6, { transform: `rotate(${n(rand.range(0, 180))} ${n(x)} ${n(y)})` }))
-    body.push(P('semilla', sp, g({ fill: '#b8925a' }, seeds.join(''))))
-    body.push(P('caliz', sp, path(`M${CX - 46} ${n(top + 14)}l8 -34l14 22l12 -30l12 30l14 -22l8 34Z`, { fill: darken(F.piel[0], 0.25), stroke: darken(F.piel[0], 0.45), 'stroke-width': 1 })))
-  } else if (modo === 'vid') {
+  if (modo === 'vid') {
     for (const [dx, dy, rot] of [[-40, 30, -20], [40, 34, 20], [0, -30, 0]]) {
       seeds.push(path(`M0 -26C14 -26 18 6 0 26C-18 6 -14 -26 0 -26Z`, { transform: `translate(${CX + dx} ${CY + dy}) rotate(${rot})`, fill: '#8a5a2a', stroke: '#4a2a12', 'stroke-width': 1 }))
     }
@@ -332,10 +416,7 @@ function baya(sp, F, rand) {
     body.push(P('semilla', sp, seeds.join('')))
     if (F.caliz) body.push(P('caliz', sp, path(`M${CX - 80} ${top + 14}C${CX - 60} ${top - 20} ${CX - 20} ${top - 6} ${CX} ${top - 10}C${CX + 20} ${top - 6} ${CX + 60} ${top - 20} ${CX + 80} ${top + 14}C${CX + 40} ${top + 2} ${CX - 40} ${top + 2} ${CX - 80} ${top + 14}Z`, { fill: '#6a7a3a', stroke: '#3a4a1a', 'stroke-width': 1 })))
   }
-  // The blueberry crown is the calyx, at the blossom end: the stalk is at the other end
-  body.push(modo === 'arandano'
-    ? stalk(sp, CX - 4, bot - 8, F.pedunculo ?? 40, F.colorPedunculo ?? '#6a7a3a', 8, true)
-    : stalk(sp, CX - 4, top + 10, F.pedunculo ?? 40, F.colorPedunculo ?? '#6a7a3a', 8))
+  body.push(stalk(sp, CX - 4, top + 10, F.pedunculo ?? 40, F.colorPedunculo ?? '#6a7a3a', 8))
   return { defs, body: body.join('') }
 }
 
@@ -391,75 +472,135 @@ function sincarpo(sp, F, rand) {
 
 // --- Aggregate fruits (frambuesa, mora) and strawberry --------------------------------------
 
+/** Raspberry and blackberry cut lengthwise: a single wall of drupelets around the receptacle.
+ *  The raspberry is drawn as picked: a hollow thimble lifted off the white cone that stays on the cane. */
 function agregado(sp, F, rand) {
   const hollow = F.hueca
+  const [skin] = F.piel
+  const [flesh] = F.pulpa
   const defs = [
-    radial('drupeola', [[0, lighten(F.piel[0], 0.45)], [0.55, F.piel[0]], [1, darken(F.piel[0], 0.4)]], { cx: 0.35, cy: 0.3, r: 0.75 }),
-    radial('drupeola-corte', [[0, lighten(F.pulpa[0], 0.25)], [1, F.pulpa[0]]]),
+    radial('drupeola', [[0, lighten(skin, 0.5)], [0.45, skin], [1, darken(skin, 0.45)]], { cx: 0.32, cy: 0.28, r: 0.8 }),
+    radial('drupeola-corte', [[0, lighten(flesh, 0.35)], [0.7, flesh], [1, darken(flesh, 0.2)]], { cx: 0.5, cy: 0.5, r: 0.55 }),
+    linear('cavidad', [[0, '#f8dde0'], [1, '#eab4ba']]),
+    linear('receptaculo', [[0, '#fbf6e6'], [1, '#e6d9b4']], { x2: 1, y2: 0 }),
   ].join('')
-  const cx = CX
-  // Raspberry: the fruit is drawn lifted off its receptacle, which stays on the plant below it
-  const cy = hollow ? CY - 78 : CY
-  const top = cy - 190
-  const bot = cy + 150
-  const half = 150
-  // Thimble (raspberry) or rounded cone (blackberry) outline
-  const shape = (dx = 0, dy = 0, k = 1) => `M${n(cx - half * k + dx)} ${n(bot + dy)}C${n(cx - half * 1.08 * k + dx)} ${n(cy - 40 * k + dy)} ${n(cx - half * 0.8 * k + dx)} ${n(top + 6 + dy)} ${n(cx + dx)} ${n(top + (1 - k) * 60 + dy)}C${n(cx + half * 0.8 * k + dx)} ${n(top + 6 + dy)} ${n(cx + half * 1.08 * k + dx)} ${n(cy - 40 * k + dy)} ${n(cx + half * k + dx)} ${n(bot + dy)}C${n(cx + half * 0.6 * k + dx)} ${n(bot + 30 * k + dy)} ${n(cx - half * 0.6 * k + dx)} ${n(bot + 30 * k + dy)} ${n(cx - half * k + dx)} ${n(bot + dy)}Z`
-  // Uncut back half: knobbly surface of whole drupelets
-  const back = []
-  for (let row = 0; row < 10; row++) {
-    const y = top + 10 + row * 36
-    const w = Math.min(half, half * Math.sin(((row + 1) / 10) * Math.PI * 0.6 + 0.35)) + 20
-    for (let x = -w; x <= w; x += 34) back.push(circle(cx + 22 + x + (row % 2) * 17, y + 12 + rand.jitter(0, 2), 19))
-  }
   const body = []
-  body.push(`<clipPath id="silueta"><path d="${shape(22, 12)}"/></clipPath>`)
-  // Cut face: a single layer of drupelets around the core
-  const ring = []
-  const ringCut = []
+
+  // Bullet profile: half-width at height t (0 = base, 1 = tip)
+  const prof = (t) => Math.sqrt(Math.max(0, 1 - t ** 2.4))
+  const dims = hollow
+    ? { base: 282, height: 250, half: 126 }
+    : { base: 470, height: 360, half: 132 }
+  const { base, height, half } = dims
+  const cx = CX
+  const wall = hollow ? 46 : 50
+  const at = (t, inset, side) => [cx + side * (half - inset) * prof(t), base - t * (height - inset)]
+  const outlinePts = (inset, steps = 40) => {
+    const pts = []
+    for (let i = 0; i <= steps; i++) pts.push(at(i / steps, inset, -1))
+    for (let i = steps; i >= 0; i--) pts.push(at(i / steps, inset, 1))
+    return pts
+  }
+  const poly = (pts) => 'M' + pts.map(([x, y]) => `${n(x)} ${n(y)}`).join('L') + 'Z'
+  const inner = outlinePts(wall)
+
+  // Drupelets along the cut wall, spaced evenly along its centre line
+  const centre = []
+  for (let i = 0; i <= 400; i++) {
+    const s = i / 400
+    centre.push(s < 0.5 ? at(s * 2, wall / 2, -1) : at((1 - s) * 2, wall / 2, 1))
+  }
+  const pts = [centre[0]]
+  let acc = 0
+  const step = wall * 0.78
+  for (let i = 1; i < centre.length; i++) {
+    acc += Math.hypot(centre[i][0] - centre[i - 1][0], centre[i][1] - centre[i - 1][1])
+    if (acc >= step) { pts.push(centre[i]); acc = 0 }
+  }
+  if (Math.hypot(pts.at(-1)[0] - centre.at(-1)[0], pts.at(-1)[1] - centre.at(-1)[1]) > step * 0.5) pts.push(centre.at(-1))
+
+  // Behind the cut: the whole drupelets of the far half, as a knobbly silhouette
+  const knobs = []
+  for (const [x, y] of outlinePts(wall * 0.5, 22)) knobs.push(circle(x + 10, y + 6, wall * 0.52 + rand.range(-2, 2)))
+  body.push(g({ 'pointer-events': 'none' }, g({ fill: darken(skin, 0.35) }, knobs.join(''))))
+
+  const whole = []
+  const cut = []
   const seeds = []
-  const pts = []
-  const walk = (x0, y0, x1, y1, steps) => { for (let i = 0; i <= steps; i++) pts.push([x0 + ((x1 - x0) * i) / steps, y0 + ((y1 - y0) * i) / steps]) }
-  for (let i = 0; i <= 18; i++) {
-    const t = i / 18
-    const a = Math.PI + t * Math.PI
-    pts.push([cx + Math.cos(a) * (half - 22) * (t < 0.5 ? 1 : 1), cy - 40 + Math.sin(a) * (cy - 40 - top - 22)])
+  const hairs = []
+  for (let i = 0; i < pts.length; i++) {
+    const [x, y] = pts[i]
+    const prev = pts[Math.max(0, i - 1)]
+    const next = pts[Math.min(pts.length - 1, i + 1)]
+    // Inward normal (towards the axis of the fruit)
+    let nx = -(next[1] - prev[1])
+    let ny = next[0] - prev[0]
+    const len = Math.hypot(nx, ny) || 1
+    nx /= len; ny /= len
+    if ((cx - x) * nx + (base - height / 2 - y) * ny < 0) { nx = -nx; ny = -ny }
+    const r = wall * 0.52 + rand.range(-2.5, 2.5)
+    const d = organic(x, y, r, r * rand.range(0.9, 1.05), { points: 12, noise: 0.05, rand })
+    whole.push(path(d))
+    cut.push(path(organic(x + nx * 2, y + ny * 2, r * 0.8, r * 0.76, { points: 12, noise: 0.04, rand })))
+    const sx = x + nx * r * 0.28
+    const sy = y + ny * r * 0.28
+    const ang = (Math.atan2(ny, nx) * 180) / Math.PI
+    seeds.push(ellipse(sx, sy, r * 0.36, r * 0.24, { transform: `rotate(${n(ang)} ${n(sx)} ${n(sy)})` }))
+    // A few fine hairs on the outer side: the dry styles
+    if (hollow && i % 2 === 0) hairs.push(`M${n(x - nx * r * 0.9)} ${n(y - ny * r * 0.9)}l${n(-nx * 9 + rand.jitter(0, 3))} ${n(-ny * 9 + rand.jitter(0, 3))}`)
   }
-  walk(cx - half + 22, cy - 40, cx - half + 20, bot - 18, 5)
-  walk(cx + half - 22, cy - 40, cx + half - 20, bot - 18, 5)
-  for (const [x, y] of pts) {
-    ring.push(circle(x, y, 20))
-    ringCut.push(circle(x, y, 15))
-    seeds.push(ellipse(x + 1, y + 1, 4.5, 6.5, { transform: `rotate(${n(rand.range(-30, 30))} ${n(x)} ${n(y)})` }))
-  }
+
   body.push(P('drupeolas', sp,
-    g({ 'clip-path': 'url(#silueta)' }, g({ fill: 'url(#drupeola)', stroke: darken(F.piel[0], 0.45), 'stroke-width': 0.8 }, back.join(''))),
-    path(shape(), { fill: darken(F.pulpa[0], 0.1) }),
-    g({ fill: 'url(#drupeola)', stroke: darken(F.piel[0], 0.45), 'stroke-width': 0.8 }, ring.join('')),
-    g({ fill: 'url(#drupeola-corte)' }, ringCut.join('')),
-    // Short hairs: the remains of the styles
-    path(pts.map(([x, y]) => `M${n(x)} ${n(y - 18)}l${n(rand.jitter(0, 4))} -9`).join(''), { stroke: lighten(F.piel[0], 0.5), 'stroke-width': 1, 'stroke-opacity': 0.7 }),
+    path(poly(outlinePts(wall * 0.25)), { fill: darken(flesh, 0.25) }),
+    g({ fill: 'url(#drupeola)', stroke: darken(skin, 0.5), 'stroke-width': 0.8 }, whole.join('')),
+    g({ fill: 'url(#drupeola-corte)', stroke: lighten(flesh, 0.25), 'stroke-width': 0.6 }, cut.join('')),
+    hairs.length ? path(hairs.join(''), { stroke: lighten(skin, 0.55), 'stroke-width': 0.9, 'stroke-opacity': 0.8 }) : '',
   ))
-  body.push(P('semilla', sp, g({ fill: '#efe0b0', stroke: '#a8925a', 'stroke-width': 0.8 }, seeds.join(''))))
-  const cone = `M${cx - 92} ${bot + 8}C${cx - 100} ${cy + 10} ${cx - 60} ${top + 60} ${cx} ${top + 40}C${cx + 60} ${top + 60} ${cx + 100} ${cy + 10} ${cx + 92} ${bot + 8}Z`
+  body.push(P('semilla', sp, g({ fill: '#f2e6c2', stroke: '#b09a62', 'stroke-width': 0.8 }, seeds.join(''))))
+
+  // The receptacle: its shape is the cavity of the raspberry
+  const coneShape = (dy) => poly(outlinePts(wall + 3).map(([x, y]) => [x, y + dy]))
+  const pits = (dy, count) => {
+    const out = []
+    for (let i = 0; i < count; i++) {
+      const t = rand.range(0.04, 0.92)
+      const w = (half - wall - 12) * prof(t)
+      out.push(ellipse(cx + rand.range(-w, w), base - t * (height - wall) + dy, 2.6, 1.8))
+    }
+    return g({ fill: '#c9b682' }, out.join(''))
+  }
   if (hollow) {
-    body.push(g({ 'pointer-events': 'none' }, path(cone, { fill: darken(F.pulpa[0], 0.45) }), path(cone, { fill: 'none', stroke: darken(F.pulpa[0], 0.2), 'stroke-width': 3 })))
-    // The receptacle the fruit slid off, right below its opening
-    const rTop = bot + 44
-    const rBase = 548
-    body.push(P('receptaculo_fruto', sp, path(`M${cx - 58} ${rBase}C${cx - 66} ${rTop + 70} ${cx - 34} ${rTop + 4} ${cx} ${rTop}C${cx + 34} ${rTop + 4} ${cx + 66} ${rTop + 70} ${cx + 58} ${rBase}Z`, { fill: '#f4ecd2', stroke: '#c9b88a', 'stroke-width': 1.2 }),
-      specks(rand, cx, (rTop + rBase) / 2 + 10, 34, (rBase - rTop) / 2 - 10, 50, '#b89a60', 0.7, 2.2)))
-    body.push(P('caliz', sp, path(`M${cx - 96} ${rBase + 14}C${cx - 60} ${rBase - 8} ${cx - 30} ${rBase - 2} ${cx} ${rBase + 2}C${cx + 30} ${rBase - 2} ${cx + 60} ${rBase - 8} ${cx + 96} ${rBase + 14}C${cx + 50} ${rBase + 10} ${cx + 24} ${rBase + 22} ${cx} ${rBase + 20}C${cx - 24} ${rBase + 22} ${cx - 50} ${rBase + 10} ${cx - 96} ${rBase + 14}Z`, { fill: '#5a7a2a', stroke: '#3a5a1a', 'stroke-width': 1 })))
-    body.push(P('pedunculo', sp, path(limb([cx, rBase + 18], [cx + 3, rBase + 34], [cx + 8, 596], 11, 9), { fill: '#6a8a3a' })))
-    body.push(g({ 'pointer-events': 'none' }, path(`M${cx + 120} ${bot - 10}q30 30 0 60`, { fill: 'none', stroke: '#9a9a8a', 'stroke-width': 1.4, 'stroke-dasharray': '4 4' }),
-      path(`M${cx + 113} ${bot - 16}l7 6l-9 3`, { fill: 'none', stroke: '#9a9a8a', 'stroke-width': 1.4 })))
+    body.push(g({ 'pointer-events': 'none' }, path(poly(inner), { fill: 'url(#cavidad)' }),
+      path(poly(inner), { fill: 'none', stroke: '#d8949c', 'stroke-width': 1.5 }),
+      specks(rand, cx, base - (height - wall) * 0.45, half - wall - 16, (height - wall) * 0.4, 50, '#d08a92', 0.6, 1.8)))
+    // Lifted off: the cone below, with the same shape as the hollow
+    const dy = 236
+    const rBase = base + dy
+    body.push(g({ 'pointer-events': 'none' }, path(`M${n(cx - half + wall + 3)} ${base + 10}L${n(cx - half + wall + 3)} ${rBase - height + wall + 40}M${n(cx + half - wall - 3)} ${base + 10}L${n(cx + half - wall - 3)} ${rBase - height + wall + 40}`, { stroke: '#b0aa96', 'stroke-width': 1.2, 'stroke-dasharray': '3 5' })))
+    body.push(P('receptaculo_fruto', sp, path(coneShape(dy), { fill: 'url(#receptaculo)', stroke: '#c9b88a', 'stroke-width': 1.2 }), pits(dy, 70),
+      path(`M${n(cx - half + wall + 12)} ${rBase - 8}Q${cx - 30} ${rBase - 120} ${cx - 12} ${rBase - height + wall + 30}`, { fill: 'none', stroke: '#ffffff', 'stroke-width': 4, 'stroke-opacity': 0.6, 'stroke-linecap': 'round' })))
+    sepals(rBase)
   } else {
-    body.push(P('receptaculo_fruto', sp, path(cone, { fill: '#f4ecd2', stroke: '#d8c89a', 'stroke-width': 1.2 }), specks(rand, cx, cy + 20, 40, 110, 60, '#c8b080', 0.6, 2),
-      path(`M${cx} ${bot}L${cx} ${top + 60}`, { stroke: '#e0d0a0', 'stroke-width': 3 })))
-    body.push(P('caliz', sp, path(`M${cx - 80} ${bot + 30}C${cx - 50} ${bot + 8} ${cx - 30} ${bot + 14} ${cx} ${bot + 18}C${cx + 30} ${bot + 14} ${cx + 50} ${bot + 8} ${cx + 80} ${bot + 30}C${cx + 40} ${bot + 26} ${cx + 20} ${bot + 38} ${cx} ${bot + 36}C${cx - 20} ${bot + 38} ${cx - 40} ${bot + 26} ${cx - 80} ${bot + 30}Z`, { fill: '#5a7a2a', stroke: '#3a5a1a', 'stroke-width': 1 })))
-    body.push(P('pedunculo', sp, path(limb([cx, bot + 34], [cx + 4, bot + 70], [cx + 10, 590], 10, 8), { fill: '#6a8a3a' })))
+    body.push(P('receptaculo_fruto', sp, path(poly(inner), { fill: 'url(#receptaculo)', stroke: '#d8c89a', 'stroke-width': 1.2 }), pits(0, 60),
+      path(`M${cx} ${base - 4}C${cx - 4} ${base - 120} ${cx + 4} ${base - 220} ${cx} ${base - height + wall + 20}`, { fill: 'none', stroke: '#efe2b8', 'stroke-width': 5 })))
+    sepals(base + 4)
   }
   return { defs, body: body.join('') }
+
+  function sepals(y) {
+    // Remains of the stamens, then five sepals bent back, and the stalk
+    const stamens = []
+    for (let i = 0; i < 16; i++) {
+      const x = cx + (i / 15 - 0.5) * (half - wall) * 1.7
+      stamens.push(`M${n(x)} ${n(y - 2)}q${n(rand.jitter(0, 4))} ${n(10)} ${n((x - cx) * 0.25 + rand.jitter(0, 3))} ${n(16)}`)
+    }
+    const sep = (dir, len, col) => path(`M${cx + dir * 10} ${n(y + 4)}Q${n(cx + dir * len * 0.55)} ${n(y - 6)} ${n(cx + dir * len)} ${n(y + 30)}Q${n(cx + dir * len * 0.5)} ${n(y + 16)} ${cx + dir * 6} ${n(y + 16)}Z`, { fill: col, stroke: '#3a5a1a', 'stroke-width': 1 })
+    body.push(P('caliz', sp,
+      path(stamens.join(''), { fill: 'none', stroke: '#9a7a4a', 'stroke-width': 1.2 }),
+      sep(-1, 74, '#4f6e26'), sep(1, 74, '#4f6e26'), sep(-1, 108, '#628a32'), sep(1, 108, '#628a32'),
+      path(`M${cx - 16} ${n(y + 6)}Q${cx} ${n(y - 2)} ${cx + 16} ${n(y + 6)}L${cx + 12} ${n(y + 34)}Q${cx} ${n(y + 40)} ${cx - 12} ${n(y + 34)}Z`, { fill: '#6e9638', stroke: '#3a5a1a', 'stroke-width': 1 })))
+    body.push(P('pedunculo', sp, path(limb([cx, y + 30], [cx + 4, y + 60], [cx + 12, Math.min(598, y + 100)], 12, 9), { fill: '#6a8a3a', stroke: '#3e5a1e', 'stroke-width': 0.8 })))
+  }
 }
 
 function frutilla(sp, F, rand) {

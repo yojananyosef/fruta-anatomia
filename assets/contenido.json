@@ -6434,6 +6434,15 @@
      "huerto": "Los grados Brix (azúcar) suben en las últimas semanas. Probar varios frutos de distintos lados del árbol es la mejor forma de decidir la cosecha.",
      "dato": null
     },
+    "haces": {
+     "id": "haces",
+     "nombre": "Haces vasculares",
+     "po": null,
+     "que": "Los conductos que llevan agua y azúcar desde el pedúnculo a todo el fruto. En la manzana cortada a lo ancho se ven como diez puntitos en círculo.",
+     "funcion": "Alimentan pulpa y semillas durante todo el crecimiento.",
+     "huerto": "El calcio viaja con el agua por estos haces: con calor y riegos irregulares llega poco a la fruta y aparecen manchas como el bitter pit.",
+     "dato": null
+    },
     "semilla": {
      "id": "semilla",
      "nombre": "Semilla",
@@ -6441,6 +6450,15 @@
      "que": "El óvulo fecundado: un embrión con reservas, envuelto por un tegumento.",
      "funcion": "Da origen a una nueva planta y produce hormonas que hacen crecer el fruto a su alrededor.",
      "huerto": "Una semilla da una planta distinta de la madre (mezcla de genes), por eso los frutales se propagan por injerto. Sí sirve para obtener portainjertos.",
+     "dato": null
+    },
+    "columela": {
+     "id": "columela",
+     "nombre": "Eje central",
+     "po": null,
+     "que": "El cilindro esponjoso en el centro del fruto, donde se juntan los carpelos.",
+     "funcion": "Une los gajos o celdas y lleva los haces vasculares por el centro.",
+     "huerto": "En el kiwi, un eje central blanco y duro indica que se cosechó inmaduro.",
      "dato": null
     },
     "caliz": {
