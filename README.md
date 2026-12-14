@@ -46,7 +46,7 @@ de terceros.
 Las rutas base que sirven en todos los ejemplos:
 
 - GitHub Pages: `https://yojananyosef.github.io/fruta-anatomia/`
-- jsDelivr (CDN, con versión fija): `https://cdn.jsdelivr.net/gh/yojananyosef/fruta-anatomia@v0.1.0/`
+- jsDelivr (CDN, con versión fija): `https://cdn.jsdelivr.net/gh/yojananyosef/fruta-anatomia@v0.1.1/`
 
 ## 1. Como catálogo de datos e imágenes
 
@@ -114,7 +114,7 @@ su grupo.
 ### Ejemplo: ficha de especie sin el componente
 
 ```js
-const BASE = 'https://cdn.jsdelivr.net/gh/yojananyosef/fruta-anatomia@v0.1.0/assets/'
+const BASE = 'https://cdn.jsdelivr.net/gh/yojananyosef/fruta-anatomia@v0.1.1/assets/'
 const contenido = await (await fetch(BASE + 'contenido.json')).json()
 
 const e = contenido.especies['palto']
@@ -137,7 +137,7 @@ Por CDN, sin instalar nada. Las láminas se buscan junto al módulo, así que no
 
 ```html
 <script type="module"
-  src="https://cdn.jsdelivr.net/gh/yojananyosef/fruta-anatomia@v0.1.0/src/anatomia-planta.js"></script>
+  src="https://cdn.jsdelivr.net/gh/yojananyosef/fruta-anatomia@v0.1.1/src/anatomia-planta.js"></script>
 
 <anatomia-planta especie="cerezo" vista="planta" temporada="invierno"></anatomia-planta>
 ```
@@ -145,7 +145,7 @@ Por CDN, sin instalar nada. Las láminas se buscan junto al módulo, así que no
 Con npm, directo desde GitHub:
 
 ```sh
-npm install github:yojananyosef/fruta-anatomia#v0.1.0
+npm install github:yojananyosef/fruta-anatomia#v0.1.1
 ```
 
 ```js
@@ -190,7 +190,7 @@ Si eliges una parte que la temporada oculta (los frutos en invierno), se suelta 
 
 ```js
 const lamina = document.querySelector('anatomia-planta')
-const { cargarContenido } = await import('https://cdn.jsdelivr.net/gh/yojananyosef/fruta-anatomia@v0.1.0/src/anatomia-planta.js')
+const { cargarContenido } = await import('https://cdn.jsdelivr.net/gh/yojananyosef/fruta-anatomia@v0.1.1/src/anatomia-planta.js')
 const contenido = await cargarContenido()
 
 lamina.addEventListener('partesel', (e) => {

@@ -1,6 +1,6 @@
 {
   "name": "fruta-anatomia",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Ilustraciones anatómicas interactivas de frutales y un componente web sin dependencias para explorarlas.",
   "type": "module",
   "license": "Apache-2.0",
